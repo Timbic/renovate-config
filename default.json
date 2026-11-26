@@ -1,0 +1,62 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "Shared Renovate preset made by Timbic",
+	"extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":pinDevDependencies", ":widenPeerDependencies"],
+	"baseBranchPatterns": ["main"],
+	"minimumReleaseAge": "1 day",
+	"postUpdateOptions": ["pnpmDedupe"],
+	"vulnerabilityAlerts": {
+		"postUpdateOptions": ["pnpmDedupe"]
+	},
+	"packageRules": [
+		{
+			"description": "Ignore pnpm as an npm dependency, but keep the toolchain pin in package.json updatable",
+			"matchPackageNames": ["pnpm"],
+			"matchDepTypes": ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"],
+			"enabled": false
+		},
+		{
+			"description": "Allow pnpm updates for packageManager / devEngines.packageManager in package.json",
+			"matchPackageNames": ["pnpm"],
+			"matchDepTypes": ["packageManager", "devEngines.packageManager"],
+			"enabled": true
+		},
+		{
+			"minimumReleaseAge": null,
+			"matchPackageNames": ["/@timbic/*/"]
+		},
+		{
+			"matchDepTypes": ["dependencies", "peerDependencies"],
+			"matchUpdateTypes": ["minor", "patch", "digest"],
+			"groupName": "dependencies"
+		},
+		{
+			"matchDepTypes": ["dependencies"],
+			"rangeStrategy": "bump"
+		},
+		{
+			"matchDepTypes": ["devDependencies"],
+			"matchUpdateTypes": ["minor", "patch", "digest"],
+			"groupName": "dev dependencies"
+		},
+		{
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["pinDigest"],
+			"minimumReleaseAge": null
+		},
+		{
+			"matchManagers": ["github-actions"],
+			"matchDepTypes": ["uses-with"],
+			"matchDepNames": ["node"],
+			"enabled": false
+		},
+		{
+			"matchManagers": ["github-actions"],
+			"dependencyDashboardCategory": "GitHub Actions",
+			"groupName": "GitHub Actions",
+			"groupSlug": "github-actions",
+			"separateMajorMinor": false,
+			"separateMultipleMajor": false
+		}
+	]
+}

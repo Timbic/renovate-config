@@ -1,0 +1,12 @@
+{
+	"name": "@timbic/renovate-config",
+	"version": "0.0.1",
+	"private": true,
+	"description": "Shared Renovate preset made by Timbic",
+	"scripts": {
+		"release": "bumpp --all"
+	},
+	"devDependencies": {
+		"bumpp": "12.3.0"
+	}
+}
